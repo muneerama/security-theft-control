@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Monitoring</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/home">Home</a>
+        <a href="/monitor">Monitor</a>
+        <a href="/alerts">Alerts</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </nav>
+    
+
+    <div class="container mt-4">
+
+    <div class="card dashboard-card">
+        <div class="card-body text-center">
+
+            <h4>Live Monitoring</h4>
+
+            <div class="video-box mt-3">
+                Live Camera Feed Here
+            </div>
+            <img src="{{ url_for('video_feed') }}" width="600">
+            <img src="{{ url_for('detection_feed') }}" width="600">
+            
+            <p id="statusText" class="status-active mt-3">
+                Monitoring Active
+            </p>
+
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

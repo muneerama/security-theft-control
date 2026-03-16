@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Alert History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="/home">Home</a>
+        <a href="/monitor">Monitor</a>
+        <a href="/alerts">Alerts</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/logout">Logout</a>
+    </nav>
+
+    <div class="container mt-4">
+
+    <div class="card dashboard-card">
+        <div class="card-body">
+            <h4>Alert History</h4>
+
+            <table class="table table-striped mt-3">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Image</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for alert in alerts %}
+                    <tr>
+                        <td>{{ alert.date }}</td>
+                        <td>{{ alert.time }}</td>
+                        <td>
+                            <span class="badge bg-danger">
+                                {{ alert.status }}
+                            </span>
+                        </td>
+                        <td>
+                            <img src="/{{ alert.image }}" width="120">
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
